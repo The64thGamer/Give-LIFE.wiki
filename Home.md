@@ -101,10 +101,47 @@ It is reccomended to review the code inside the game's /Mods/ folder to see what
 }
 ```
 
+## /Mod Directory/Bit Charts/(whatever name).json
+The `Bit Charts` folder will house .json files that contain dictionaries for RR-Engine (or other general animatronic show format) bits given a proper string title. These can be used by converters or other scripts to give additional output options.
+
+Example:
+```
+{
+	"1": "Jaw - Freddy",
+	"2": "Head Up - Freddy",
+	"3": "Eyes Right - Freddy",
+	"4": "Eyes Left - Freddy",
+	"5": "Eyelids Right - Freddy",
+	"6": "Eyelids Left - Freddy",
+	"7": "Shoulder Twist R - Freddy",
+	"8": "Shoulder Twist L - Freddy",
+}
+```
+## /Mod Directory/Actions.json
+The `Actions.json` file will control what is displayed by the 'Action' button in the Node Editor. The file is formatted as an array of dictionaries, with the ability to set a script to trigger, which function to call, a single parameter to use, and what name to display to the user. This can be used to call actions that import data or modify a save. 
+
+If your script is only performing a single action and doesn't run over multiple frames, be sure to call queue_free() at the end of the function so the object doesn't linger in code.
+
+<img width="237" height="281" alt="image" src="https://github.com/user-attachments/assets/9386000d-ecee-49a5-aeaf-acd1d5d6eea6" />
+
+Example:
+```
+[
+	{
+		"script": "res://Mods/XSHW Converter/Custom Assets/Scripts/XSHW_To_GLST.gd",
+		"displayname": "Import .fshw",
+		"function": "convert_file_with_prompt",
+		"parameter": "Faz Anim (FNaF 1)"
+	}
+]
+```
+
 ## Creating Your Mod
 It is recommended to download the Give-LIFE project source code and build directly off of the in-project /Mods/ folder (there are two built-in mods in there already for reference), which will automatically load into the game. This lets you test immediately against actual code to ensure your mod will function.
 
 ## Exporting a PCK
 Once you are ready to test, go to `Project>Export` and add either a Linux or Windows preset (it doesn't matter which). In the export settings on the side panel, find the `Resources` tab. In the `Export Mode` set it to `Export selected resources (and dependencies`. Here make sure only the `/Mods/` folder is only checked, with also the `Faz Anim 2` and `Standard Nodes` sub-folders unchecked (or any mod folders that are not your mod, we don't want to duplicate data). Below in the `Filters to export non-resource files/folders`, add `*.cfg,*.json` to the list.
+
+First hit `Export PCK/ZIP` and save it as specifically a ZIP, then open the ZIP and confirm just your files are present. Take note of any files that change name, as if you're using any scripts that call FileAcess, you should instead call Resource.Load to prevent the name change from messing anything up.
 
 Now hit `Export PCK/ZIP` and save it as a PCK file. This file will be what you import when loading it into the in-game mod list. If the mod doesn't show when importing, it may have been auto-deleted due to issues. Open a fresh project of the game without your internal mod and try loading it there to see what the console output says.
