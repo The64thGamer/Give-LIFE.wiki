@@ -145,3 +145,10 @@ Once you are ready to test, go to `Project>Export` and add either a Linux or Win
 First hit `Export PCK/ZIP` and save it as specifically a ZIP, then open the ZIP and confirm just your files are present. Take note of any files that change name, as if you're using any scripts that call FileAcess, you should instead call Resource.Load to prevent the name change from messing anything up.
 
 Now hit `Export PCK/ZIP` and save it as a PCK file. This file will be what you import when loading it into the in-game mod list. If the mod doesn't show when importing, it may have been auto-deleted due to issues. Open a fresh project of the game without your internal mod and try loading it there to see what the console output says.
+
+# Making an Animatable Model
+
+## Posing / Animations
+When getting your animatable model ready, ensure that its default/rest pose is of the intended natural pose of the character, instead of it being in a T-Pose or A-Pose. Each animation that can be used needs to start at that resting pose as well (just keyframe which bones will be animated in that particular animation), and then whichever is the last keyframe in that sequence will be considered the 'end' of that animation. It is recommended to have each animation end on the same keyframe for ease of testing.
+
+Due to how Godot blends animations together, be aware some combinations of parent and child bones moving on multiple animations can cause a sort of desync that has the combined movement not directly align to where both poses would realistically meet.
