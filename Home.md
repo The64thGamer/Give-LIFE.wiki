@@ -152,3 +152,12 @@ Now hit `Export PCK/ZIP` and save it as a PCK file. This file will be what you i
 When getting your animatable model ready, ensure that its default/rest pose is of the intended natural pose of the character, instead of it being in a T-Pose or A-Pose. Each animation that can be used needs to start at that resting pose as well (just keyframe which bones will be animated in that particular animation), and then whichever is the last keyframe in that sequence will be considered the 'end' of that animation. It is recommended to have each animation end on the same keyframe for ease of testing.
 
 Due to how Godot blends animations together, be aware some combinations of parent and child bones moving on multiple animations can cause a sort of desync that has the combined movement not directly align to where both poses would realistically meet.
+
+# Using Pico 2W + Waveshare Pico-Server-Driver
+
+(This section is a work in progress and I'm just writing down what I need)
+
+1. Install Thonny
+2. Plug in Pico 2W
+3. In bottom right corner of Thonny, click the menu and select `MicroPython (Raspberry Pi Pico)`
+4. At the top of Thonny, select `View` > `Files`
